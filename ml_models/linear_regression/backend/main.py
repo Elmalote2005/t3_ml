@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Query
+﻿from fastapi import FastAPI, Query
 from pydantic import BaseModel, Field, field_validator
 import joblib
 from pathlib import Path
@@ -75,4 +75,3 @@ def predecir_precio(datos: DatosVivienda):
         "metros_cuadrados": datos.metros_cuadrados,
         "precio_estimado": round(prediccion, 2)
     }
-

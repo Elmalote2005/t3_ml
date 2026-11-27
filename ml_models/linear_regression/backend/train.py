@@ -1,4 +1,4 @@
-import joblib
+﻿import joblib
 from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
@@ -28,7 +28,6 @@ model.fit(x, y)
 
 # # Graficar la línea de regresión
 # plt.plot(x, y_pred, color='red', label='Línea de regresión')
-
 
 # #Agregar etiquetas y titulos
 # plt.xlabel('Superficie (m2)')
