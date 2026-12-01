@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasador de Viviendas</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light min-vh-100 d-flex align-items-center justify-content-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-4">
+                <div class="card shadow">
+                    <div class="card-body p-4 text-center">
+                        <h4 class="mb-4">🏠 Tasador de Viviendas</h4>
+                        <form method="POST">
+                            {% csrf_token %}
+                            <div class="mb-3 text-start">
+                                <label for="metros" class="form-label">Área de la vivienda (m²)</label>
+                                <input type="number" step="0.1" min="1" class="form-control" id="metros" name="metros_cuadrados" required placeholder="Ej: 85.5">
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">Calcular Precio</button>
+                            </div>
+                        </form>
+                        
+                        {% if resultado %}
+                        <div class="alert alert-success mt-4 text-start">
+                            <h5 class="alert-heading">Resultado</h5>
+                            <p class="mb-1"><strong>Área:</strong> {{ resultado.metros_cuadrados }} m²</p>
+                            <p class="mb-0"><strong>Precio Estimado:</strong> ${{ resultado.precio_estimado|floatformat:"0" }} COP</p>
+                        </div>
+                        {% endif %}
+                        
+                        {% if error %}
+                        <div class="alert alert-danger mt-4 text-start">
+                            Error: {{ error }}
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="card-footer text-center text-muted py-3">
+                        <small>Santiago Avendaño Zapata — ADSO — Ambiente 703</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
