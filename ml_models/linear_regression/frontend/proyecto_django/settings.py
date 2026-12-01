@@ -1,17 +1,21 @@
 from pathlib import Path
 import os
-from dotenv import load_dotenv
 
-load_dotenv()
+# Cargar variables de entorno sin romperse si no está disponible python-dotenv
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = 'django-insecure-z!@5o49^1)6+b0ri6w*faq87r89^qn%rbem*o(n@zj6(!i4urx'
+SECRET_KEY = os.getenv("SECRET_KEY", 'django-insecure-z!@5o49^1)6+b0ri6w*faq87r89^qn%rbem*o(n@zj6(!i4urx')
 
-DEBUG = True
+DEBUG = os.getenv("DEBUG", "False") == "True"
 
 ALLOWED_HOSTS = ["*"]
-CSRF_TRUSTED_ORIGINS = ["https://*.railway.app"]
+CSRF_TRUSTED_ORIGINS = ["https://*.railway.app", "https://*.vercel.app"]
 
 INSTALLED_APPS = [
     'django.contrib.admin',
