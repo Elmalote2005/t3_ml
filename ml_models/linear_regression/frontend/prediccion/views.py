@@ -1,9 +1,8 @@
-﻿import os
+import os
 import requests
 from django.shortcuts import render
-from dotenv import load_dotenv
 
-load_dotenv()
+# Leer variable de entorno con respaldo
 API_URL = os.getenv("API_URL", "http://127.0.0.1:8000")
 
 def index(request):
@@ -18,6 +17,13 @@ def index(request):
                 json={"metros_cuadrados": float(metros)},
                 timeout=10
             )
+            if respuesta.status_code == 200:
+                resultado = respuesta.json()
+        except Exception as e:
+            error = f"Error: {str(e)}"
+    
+    return render(request, "index.html", {"resultado": resultado, "error": error})
+
             if respuesta.status_code == 200:
                 resultado = respuesta.json()
         except Exception as e:
