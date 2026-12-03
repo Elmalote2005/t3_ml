@@ -24,9 +24,3 @@ def index(request):
     
     return render(request, "index.html", {"resultado": resultado, "error": error})
 
-            if respuesta.status_code == 200:
-                resultado = respuesta.json()
-        except Exception as e:
-            error = f"Error: {str(e)}"
-    
-    return render(request, "index.html", {"resultado": resultado, "error": error})
