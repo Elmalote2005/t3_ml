@@ -47,16 +47,19 @@ st.markdown("""
 
 @st.cache_resource
 def load_cascade():
-    # ✅ CORREGIDO: el archivo está dentro de la carpeta "frontend"
-    cascade_path = os.path.join(os.path.dirname(__file__), "frontend", "haarcascade_frontalface_default.xml")
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    cascade_path = os.path.join(BASE_DIR, "frontend", "haarcascade_frontalface_default.xml")
     
     if not os.path.exists(cascade_path):
-        st.error(f"No se encontro el archivo del modelo en: {cascade_path}")
+        st.error("No se encontro el archivo del modelo")
+        st.info(f"Buscando en: {cascade_path}")
         return None
+    
     classifier = cv2.CascadeClassifier(cascade_path)
     if classifier.empty():
-        st.error("No se pudo cargar el clasificador")
+        st.error("El clasificador esta vacio o dañado")
         return None
+    
     return classifier
 
 face_cascade = load_cascade()
