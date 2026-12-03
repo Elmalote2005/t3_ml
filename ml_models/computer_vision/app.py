@@ -47,9 +47,11 @@ st.markdown("""
 
 @st.cache_resource
 def load_cascade():
-    cascade_path = os.path.join(os.path.dirname(__file__), "haarcascade_frontalface_default.xml")
+    # ✅ CORREGIDO: el archivo está dentro de la carpeta "frontend"
+    cascade_path = os.path.join(os.path.dirname(__file__), "frontend", "haarcascade_frontalface_default.xml")
+    
     if not os.path.exists(cascade_path):
-        st.error("No se encontro el archivo del modelo de deteccion facial")
+        st.error(f"No se encontro el archivo del modelo en: {cascade_path}")
         return None
     classifier = cv2.CascadeClassifier(cascade_path)
     if classifier.empty():
@@ -95,3 +97,4 @@ st.markdown("""
     <p>SENA — Servicio Nacional de Aprendizaje | ADSO — Analisis y Desarrollo de Software</p>
 </div>
 """, unsafe_allow_html=True)
+
