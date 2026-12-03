@@ -2,8 +2,8 @@ import os
 import requests
 from django.shortcuts import render
 
-# Leer variable de entorno con respaldo
-API_URL = os.getenv("API_URL", "http://127.0.0.1:8000")
+# URL del backend en Render
+API_URL = os.getenv("API_URL", "https://linear-regression-bsnl.onrender.com")
 
 def index(request):
     resultado = None
