@@ -11,7 +11,7 @@
 | # | Proyecto | Carpeta | Enlace de Despliegue | Estado |
 |---|----------|---------|----------------------|--------|
 | 🏠 | Tasador de Viviendas — Regresión Lineal | `ml_models/linear_regression` | 🌐 **Interfaz Web:** https://t3-g36p6uj8u-adso22.vercel.app/<br>🔌 **API Backend:** https://linear-regression-bsnl.onrender.com | ✅ Desplegado |
-| 🩺 | Diagnóstico Clínico — Random Forest | `ml_models/random_forest` | 🚀 **Interfaz Web:** *(Pega aquí tu enlace de Streamlit)* | ✅ Desplegado |
+| 🩺 | Diagnóstico Clínico — Random Forest | `ml_models/random_forest` | 🚀 **Interfaz Web:** https://pvwy8muo4qwz5mxsfakcbf.streamlit.app/ | ✅ Desplegado |
 | 👁️ | Detección Facial — Visión por Computador | `ml_models/computer_vision` | 📄 **Página de Presentación:** *(Pega aquí tu enlace de Vercel)* | ✅ Documentado |
 | 🤖 | Asistente Virtual — Chatbot de Telegram | `ml_models/chatbot` | 💬 **Bot en Telegram:** [@ADSO_Chat_bot](https://t.me/ADSO_Chat_bot) | ✅ Funcionando |
 
@@ -35,7 +35,7 @@ Estimación de precios de viviendas mediante un modelo de Regresión Lineal entr
 
 Sistema de apoyo educativo al diagnóstico utilizando el algoritmo de Bosques Aleatorios.
 
-- **Interfaz (Streamlit):** *(Pega aquí tu enlace de Streamlit)*
+- **Interfaz (Streamlit):** https://pvwy8muo4qwz5mxsfakcbf.streamlit.app/
 
 ---
 
@@ -66,3 +66,4 @@ Bot interactivo que responde consultas sobre los proyectos del programa ADSO.
 > **Fecha de entrega:** 02 de diciembre de 2026
 > 
 > *Trabajo realizado con dedicación y compromiso.* ✨
+
