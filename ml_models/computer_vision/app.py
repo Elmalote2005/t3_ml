@@ -47,14 +47,18 @@ st.markdown("""
 
 @st.cache_resource
 def load_cascade():
-    cascade_path = os.path.join(os.path.dirname(__file__), "haarcascade_frontalface_default.xml")
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    cascade_path = os.path.join(BASE_DIR, "haarcascade_frontalface_default.xml")
+    
     if not os.path.exists(cascade_path):
-        st.error("No se encontro el archivo del modelo de deteccion facial")
+        st.error(f"Archivo no encontrado en: {cascade_path}")
         return None
+    
     classifier = cv2.CascadeClassifier(cascade_path)
     if classifier.empty():
-        st.error("No se pudo cargar el clasificador")
+        st.error("El archivo del modelo esta vacio o corrupto")
         return None
+    
     return classifier
 
 face_cascade = load_cascade()
