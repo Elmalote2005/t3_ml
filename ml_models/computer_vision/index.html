@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deteccion Facial - Vision por Computador</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); min-height: 100vh; color: #fff; padding: 2rem; line-height: 1.6; }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { text-align: center; margin-bottom: 3rem; }
+        h1 { font-size: 2rem; color: #00d4ff; margin-bottom: 0.5rem; }
+        .card { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 2rem; margin-bottom: 1.5rem; border: 1px solid rgba(255,255,255,0.1); }
+        h2 { color: #00d4ff; margin-bottom: 1rem; font-size: 1.25rem; }
+        p, ul { color: #d0d0d0; margin-bottom: 1rem; }
+        ul { padding-left: 1.5rem; }
+        li { margin-bottom: 0.5rem; }
+        code { background: #0f0f23; padding: 0.25rem 0.5rem; border-radius: 4px; color: #00ff88; font-family: Consolas, monospace; font-size: 0.9rem; }
+        .code-block { background: #0f0f23; padding: 1.25rem; border-radius: 6px; margin: 1rem 0; }
+        .note { background: rgba(0,212,255,0.1); border-left: 3px solid #00d4ff; padding: 1rem; border-radius: 4px; margin: 1rem 0; }
+        footer { text-align: center; margin-top: 3rem; color: #666; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Deteccion Facial</h1>
+            <p>Vision por Computador — Proyecto ADSO</p>
+        </header>
+        <div class="card">
+            <h2>Descripcion del Proyecto</h2>
+            <p>Este proyecto utiliza OpenCV y clasificadores en cascada de Haar para detectar rostros humanos en imagenes digitales. El sistema recorre la imagen, identifica regiones que cumplen los patrones faciales y dibuja rectangulos alrededor de cada rostro detectado.</p>
+        </div>
+        <div class="card">
+            <h2>Tecnologias Utilizadas</h2>
+            <ul>
+                <li><strong>OpenCV:</strong> Biblioteca de vision artificial para procesamiento de imagenes</li>
+                <li><strong>Clasificador Haar:</strong> Modelo preentrenado para deteccion de objetos</li>
+                <li><strong>Python:</strong> Lenguaje de programacion principal</li>
+                <li><strong>NumPy:</strong> Procesamiento de matrices de imagen</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h2>Estructura del Proyecto</h2>
+            <ul>
+                <li><code>detector.py</code> — Codigo principal de deteccion facial</li>
+                <li><code>haarcascade_frontalface_default.xml</code> — Modelo preentrenado de OpenCV</li>
+                <li><code>rostros.jpg</code> — Imagen de prueba</li>
+                <li><code>app.py</code> — Interfaz interactiva con Streamlit</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h2>Ejecucion Local</h2>
+            <p>Para ejecutar el proyecto en tu computadora:</p>
+            <div class="code-block">
+pip install opencv-python numpy streamlit<br><br>
+streamlit run app.py
+            </div>
+        </div>
+        <div class="note">
+            <strong>Nota:</strong> La deteccion facial en tiempo real requiere acceso a la camara y procesamiento local. Esta pagina presenta el proyecto. La version interactiva completa se ejecuta con Streamlit.
+        </div>
+        <footer>
+            <p>SENA — Servicio Nacional de Aprendizaje | ADSO — Analisis y Desarrollo de Software</p>
+        </footer>
+    </div>
+</body>
+</html>
