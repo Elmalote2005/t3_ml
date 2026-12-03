@@ -47,13 +47,8 @@ st.markdown("""
 
 @st.cache_resource
 def load_cascade():
-    # Obtener la ruta absoluta del directorio actual
-    current_dir = os.path.dirname(os.path.abspath(__file__))
-    cascade_path = os.path.join(current_dir, "frontend", "haarcascade_frontalface_default.xml")
-    
-    # Mostrar informacion para saber exactamente que pasa
-    st.write("Buscando en:", cascade_path)
-    st.write("¿Archivo existe?", os.path.exists(cascade_path))
+    # El archivo XML esta en la misma carpeta que app.py
+    cascade_path = os.path.join(os.path.dirname(__file__), "haarcascade_frontalface_default.xml")
     
     if not os.path.exists(cascade_path):
         st.error("No se encontro el archivo del modelo")
@@ -62,10 +57,9 @@ def load_cascade():
     classifier = cv2.CascadeClassifier(cascade_path)
     
     if classifier.empty():
-        st.error("El clasificador esta vacio — archivo no se pudo leer")
+        st.error("No se pudo cargar el clasificador")
         return None
     
-    st.success("Modelo cargado correctamente")
     return classifier
 
 face_cascade = load_cascade()
